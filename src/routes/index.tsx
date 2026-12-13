@@ -76,19 +76,11 @@ function Landing() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-15" />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-28 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-medium text-foreground shadow-soft"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            AI-powered multi-business operating system
-          </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
-            className="mt-6 font-display text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05]"
+            className="font-display text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05]"
           >
             Run every business <br />
             from <span className="text-gradient">one intelligent</span> dashboard.
