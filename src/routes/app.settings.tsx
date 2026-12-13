@@ -24,7 +24,7 @@ function Settings() {
             <Field label="Role" defaultValue="Owner / Admin" disabled />
             <Field label="Time zone" defaultValue="Asia/Karachi" />
           </div>
-          <button className="mt-5 h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow">
+          <button className="mt-5 h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow">
             Save changes
           </button>
         </Panel>

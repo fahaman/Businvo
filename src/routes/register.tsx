@@ -54,10 +54,7 @@ function Register() {
     <div className="relative min-h-screen grid md:grid-cols-2 bg-background">
       <ThemeToggle className="absolute right-5 top-5 z-20" />
       <div className="flex items-center justify-center p-6 order-2 md:order-1 my-auto">
-        <form
-          onSubmit={submit}
-          className="w-full max-w-sm rounded-3xl glass p-8 shadow-card my-4"
-        >
+        <form onSubmit={submit} className="w-full max-w-sm rounded-3xl glass p-8 shadow-card my-4">
           <h1 className="font-display text-2xl font-semibold tracking-tight">
             Create your workspace
           </h1>
@@ -154,7 +151,7 @@ function Register() {
 
           <button
             disabled={loading}
-            className="mt-6 w-full h-11 rounded-lg bg-gradient-primary text-white font-medium shadow-glow inline-flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
+            className="mt-6 w-full h-11 rounded-lg bg-gradient-primary text-primary-foreground font-medium shadow-glow inline-flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
           >
             {loading ? (
               "Creating…"
@@ -179,11 +176,9 @@ function Register() {
         <div className="relative z-10 p-10 flex flex-col h-full">
           <Link to="/" className="flex items-center gap-2 self-end">
             <div className="w-8 h-8 rounded-lg bg-gradient-primary grid place-items-center shadow-glow">
-              <Sparkles className="w-4 h-4 text-white" />
+              <Sparkles className="w-4 h-4 text-primary-foreground" />
             </div>
-            <span className="font-display font-semibold">
-              Businvo
-            </span>
+            <span className="font-display font-semibold">Businvo</span>
           </Link>
           <div className="mt-auto">
             <h2 className="font-display text-4xl font-semibold tracking-tight max-w-md">

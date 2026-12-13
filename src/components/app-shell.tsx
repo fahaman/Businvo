@@ -136,11 +136,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="hidden lg:flex w-64 flex-col bg-sidebar/70 backdrop-blur-2xl text-sidebar-foreground border-r border-sidebar-border sticky top-0 h-screen shadow-2xl">
         <Link to="/" className="px-6 h-16 flex items-center gap-2 border-b border-sidebar-border">
           <div className="w-8 h-8 rounded-lg bg-gradient-primary shadow-glow grid place-items-center">
-            <Sparkles className="w-4 h-4 text-white" />
+            <Sparkles className="w-4 h-4 text-primary-foreground" />
           </div>
-          <span className="font-display text-lg font-semibold tracking-tight">
-            Businvo
-          </span>
+          <span className="font-display text-lg font-semibold tracking-tight">Businvo</span>
         </Link>
 
         <div className="px-3 py-4">
@@ -171,7 +169,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className={cn(
                   "group relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
                   active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-glow"
+                    ? "bg-sidebar-accent text-primary-foreground shadow-glow"
                     : "text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/40",
                 )}
               >
@@ -218,11 +216,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className="flex items-center gap-2"
               >
                 <div className="w-8 h-8 rounded-lg bg-gradient-primary shadow-glow grid place-items-center">
-                  <Sparkles className="w-4 h-4 text-white" />
+                  <Sparkles className="w-4 h-4 text-primary-foreground" />
                 </div>
-                <span className="font-display text-lg font-semibold tracking-tight">
-                  Businvo
-                </span>
+                <span className="font-display text-lg font-semibold tracking-tight">Businvo</span>
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -264,7 +260,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     className={cn(
                       "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
                       active
-                        ? "bg-gradient-primary text-white shadow-glow"
+                        ? "bg-gradient-primary text-primary-foreground shadow-glow"
                         : "text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/40",
                     )}
                   >
@@ -301,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Menu className="w-5 h-5" />
           </button>
 
-          <div className="w-9 h-9 rounded-lg bg-gradient-violet grid place-items-center text-white font-semibold shadow-soft shrink-0 text-sm">
+          <div className="w-9 h-9 rounded-lg bg-gradient-violet grid place-items-center text-[#ececec] font-semibold shadow-soft shrink-0 text-sm">
             {userInitials}
           </div>
           <div className="lg:hidden font-display font-semibold text-gradient text-base">
@@ -351,7 +347,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </div>
                   {notifications.length === 0 ? (
                     <div className="px-3 py-8 text-center text-sm text-muted-foreground">
-                      You’re all caught up. Notifications will appear when your workspace needs attention.
+                      You’re all caught up. Notifications will appear when your workspace needs
+                      attention.
                     </div>
                   ) : (
                     notifications.map((n) => (

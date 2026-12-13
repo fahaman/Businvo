@@ -90,7 +90,7 @@ function AIInsightsPage() {
                 transition={{ delay: i * 0.05 }}
                 className="rounded-xl border border-border p-4 bg-background flex items-center gap-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-primary grid place-items-center text-2xl shadow-glow text-white">
+                <div className="w-12 h-12 rounded-xl bg-gradient-primary grid place-items-center text-2xl shadow-glow text-primary-foreground">
                   {p.emoji}
                 </div>
                 <div className="flex-1 min-w-0">
@@ -187,7 +187,7 @@ function AIInsightsPage() {
           <ol className="space-y-3 text-sm">
             {kpis.lowStockCount > 0 && (
               <li className="flex items-start gap-3 rounded-lg border border-border p-3 bg-background">
-                <div className="w-7 h-7 rounded-lg bg-gradient-warning text-white font-semibold text-xs grid place-items-center shadow-glow shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-gradient-warning text-primary-foreground font-semibold text-xs grid place-items-center shadow-glow shrink-0">
                   1
                 </div>
                 <span>Restock low inventory items immediately to prevent out-of-stock losses.</span>
@@ -195,7 +195,7 @@ function AIInsightsPage() {
             )}
             {kpis.expenses > kpis.revenue && (
               <li className="flex items-start gap-3 rounded-lg border border-border p-3 bg-background">
-                <div className="w-7 h-7 rounded-lg bg-gradient-warning text-white font-semibold text-xs grid place-items-center shadow-glow shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-gradient-warning text-primary-foreground font-semibold text-xs grid place-items-center shadow-glow shrink-0">
                   2
                 </div>
                 <span>
@@ -205,7 +205,7 @@ function AIInsightsPage() {
               </li>
             )}
             <li className="flex items-start gap-3 rounded-lg border border-border p-3 bg-background">
-              <div className="w-7 h-7 rounded-lg bg-gradient-primary text-white font-semibold text-xs grid place-items-center shadow-glow shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-gradient-primary text-primary-foreground font-semibold text-xs grid place-items-center shadow-glow shrink-0">
                 {kpis.lowStockCount > 0 ? 3 : 1}
               </div>
               <span>
@@ -213,7 +213,7 @@ function AIInsightsPage() {
               </span>
             </li>
             <li className="flex items-start gap-3 rounded-lg border border-border p-3 bg-background">
-              <div className="w-7 h-7 rounded-lg bg-gradient-violet text-white font-semibold text-xs grid place-items-center shadow-glow shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-gradient-violet text-[#ececec] font-semibold text-xs grid place-items-center shadow-glow shrink-0">
                 {kpis.lowStockCount > 0 ? 4 : 2}
               </div>
               <span>Review team payroll allocation and monthly employee efficiency scores.</span>

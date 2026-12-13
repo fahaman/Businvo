@@ -68,7 +68,7 @@ function BusinessesPage() {
           <div className="flex gap-2">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-white shadow-glow text-sm font-medium cursor-pointer"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground shadow-glow text-sm font-medium cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add business
             </button>
@@ -89,7 +89,7 @@ function BusinessesPage() {
           <div className="mt-6 flex items-center justify-center gap-3">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-gradient-primary text-white font-medium shadow-glow text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-gradient-primary text-primary-foreground font-medium shadow-glow text-sm cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Create your first business
             </button>
@@ -125,8 +125,9 @@ function BusinessesPage() {
                 <div className="relative flex items-start gap-3">
                   <div
                     className={cn(
-                      "w-12 h-12 rounded-xl grid place-items-center text-2xl shadow-glow text-white",
+                      "w-12 h-12 rounded-xl grid place-items-center text-2xl shadow-glow",
                       tone[b.color] || tone.violet,
+                      b.color === "warning" ? "text-primary-foreground" : "text-[#ececec]",
                     )}
                   >
                     {b.emoji}
@@ -153,7 +154,7 @@ function BusinessesPage() {
                       toast.success(`Switched active view to ${b.name}`);
                       navigate({ to: "/app" });
                     }}
-                    className="flex-1 h-10 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                    className="flex-1 h-10 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                   >
                     Open dashboard
                   </button>
@@ -341,7 +342,7 @@ function BusinessesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                 >
                   Add Business
                 </button>

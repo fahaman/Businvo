@@ -43,13 +43,7 @@ export const Route = createFileRoute("/app/")({
   component: OverviewPage,
 });
 
-const PIE_COLORS = [
-  "oklch(0.6 0.25 295)",
-  "oklch(0.7 0.18 220)",
-  "oklch(0.72 0.18 155)",
-  "oklch(0.78 0.17 75)",
-  "oklch(0.65 0.2 30)",
-];
+const PIE_COLORS = ["#e6af2e", "#f5d061", "#ececec", "#5a678c", "#b58924"];
 
 function OverviewPage() {
   const { businessId } = useAuth();
@@ -92,7 +86,7 @@ function OverviewPage() {
             <div className="flex gap-2 shrink-0">
               <Link
                 to="/app/businesses"
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-white shadow-glow text-sm font-medium cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground shadow-glow text-sm font-medium cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Add Business
               </Link>
@@ -148,12 +142,12 @@ function OverviewPage() {
               <AreaChart data={series} margin={{ left: -16, right: 8, top: 8, bottom: 0 }}>
                 <defs>
                   <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="oklch(0.6 0.24 280)" stopOpacity={0.5} />
-                    <stop offset="100%" stopColor="oklch(0.6 0.24 280)" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#e6af2e" stopOpacity={0.5} />
+                    <stop offset="100%" stopColor="#e6af2e" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="oklch(0.78 0.17 75)" stopOpacity={0.4} />
-                    <stop offset="100%" stopColor="oklch(0.78 0.17 75)" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#ececec" stopOpacity={0.32} />
+                    <stop offset="100%" stopColor="#ececec" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -186,7 +180,7 @@ function OverviewPage() {
                   type="monotone"
                   dataKey="sales"
                   name="Sales"
-                  stroke="oklch(0.6 0.24 280)"
+                  stroke="#e6af2e"
                   strokeWidth={2.5}
                   fill="url(#g1)"
                 />
@@ -194,7 +188,7 @@ function OverviewPage() {
                   type="monotone"
                   dataKey="expenses"
                   name="Expenses"
-                  stroke="oklch(0.78 0.17 75)"
+                  stroke="#b8c0d4"
                   strokeWidth={2}
                   fill="url(#g2)"
                 />
@@ -357,7 +351,7 @@ function OverviewPage() {
                     borderRadius: 12,
                   }}
                 />
-                <Bar dataKey="profit" radius={[8, 8, 0, 0]} fill="oklch(0.7 0.18 220)" />
+                <Bar dataKey="profit" radius={[8, 8, 0, 0]} fill="#f5d061" />
               </BarChart>
             </SafeResponsiveChart>
           </div>

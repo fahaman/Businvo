@@ -44,11 +44,9 @@ function Login() {
         <div className="relative z-10 p-10 flex flex-col h-full">
           <Link to="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-primary grid place-items-center shadow-glow">
-              <Sparkles className="w-4 h-4 text-white" />
+              <Sparkles className="w-4 h-4 text-primary-foreground" />
             </div>
-            <span className="font-display font-semibold">
-              Businvo
-            </span>
+            <span className="font-display font-semibold">Businvo</span>
           </Link>
           <div className="mt-auto">
             <h2 className="font-display text-4xl font-semibold tracking-tight max-w-md">
@@ -62,10 +60,7 @@ function Login() {
         </div>
       </div>
       <div className="flex items-center justify-center p-6">
-        <form
-          onSubmit={submit}
-          className="w-full max-w-sm rounded-3xl glass p-8 shadow-card"
-        >
+        <form onSubmit={submit} className="w-full max-w-sm rounded-3xl glass p-8 shadow-card">
           <h1 className="font-display text-2xl font-semibold tracking-tight">Welcome back</h1>
           <p className="text-sm text-muted-foreground mt-1">Sign in to your Businvo workspace.</p>
 
@@ -109,7 +104,7 @@ function Login() {
 
           <button
             disabled={loading}
-            className="mt-6 w-full h-11 rounded-lg bg-gradient-primary text-white font-medium shadow-glow inline-flex items-center justify-center gap-2 disabled:opacity-70"
+            className="mt-6 w-full h-11 rounded-lg bg-gradient-primary text-primary-foreground font-medium shadow-glow inline-flex items-center justify-center gap-2 disabled:opacity-70"
           >
             {loading ? (
               "Signing in…"

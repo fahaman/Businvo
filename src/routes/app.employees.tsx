@@ -88,7 +88,7 @@ function EmployeesPage() {
               }
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-white shadow-glow text-sm font-medium cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground shadow-glow text-sm font-medium cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add employee
           </button>
@@ -130,7 +130,7 @@ function EmployeesPage() {
                 key={e.id}
                 className="rounded-xl border border-border p-4 bg-background flex items-start gap-3 relative group"
               >
-                <div className="w-11 h-11 rounded-xl bg-gradient-violet text-white grid place-items-center font-semibold shadow-glow shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-gradient-violet text-[#ececec] grid place-items-center font-semibold shadow-glow shrink-0">
                   {initials(e.name)}
                 </div>
                 <div className="flex-1 min-w-0 pr-8">
@@ -143,8 +143,8 @@ function EmployeesPage() {
                     <span
                       className={cn(
                         "text-[11px] px-2 py-0.5 rounded-full font-medium",
-                        e.status === "Active" && "bg-emerald-500/10 text-emerald-500",
-                        e.status === "On leave" && "bg-amber-500/10 text-amber-500",
+                        e.status === "Active" && "bg-success/15 text-success",
+                        e.status === "On leave" && "bg-warning/15 text-warning",
                         e.status === "Inactive" && "bg-muted text-muted-foreground",
                       )}
                     >
@@ -261,7 +261,7 @@ function EmployeesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                 >
                   Add Employee
                 </button>

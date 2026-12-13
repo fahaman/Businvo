@@ -387,7 +387,7 @@ function AdminPanel() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex gap-2 items-center px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-500 font-medium">
+          <div className="flex gap-2 items-center px-3 py-1.5 rounded-full bg-success/10 border border-success/25 text-xs text-success font-medium">
             <Activity className="w-3.5 h-3.5 animate-pulse" />
             <span>Master Console Active</span>
           </div>
@@ -407,7 +407,7 @@ function AdminPanel() {
         </div>
 
         <div className="p-5 rounded-2xl border border-border bg-card shadow-card flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center text-violet-500 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-accent/15 flex items-center justify-center text-accent shrink-0">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
@@ -417,7 +417,7 @@ function AdminPanel() {
         </div>
 
         <div className="p-5 rounded-2xl border border-border bg-card shadow-card flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-foreground shrink-0">
             <Package className="w-5 h-5" />
           </div>
           <div>
@@ -427,7 +427,7 @@ function AdminPanel() {
         </div>
 
         <div className="p-5 rounded-2xl border border-border bg-card shadow-card flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-warning/15 flex items-center justify-center text-warning shrink-0">
             <UserCheck className="w-5 h-5" />
           </div>
           <div>
@@ -437,12 +437,12 @@ function AdminPanel() {
         </div>
 
         <div className="p-5 rounded-2xl border border-border bg-card shadow-card flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-success/15 flex items-center justify-center text-success shrink-0">
             <Award className="w-5 h-5" />
           </div>
           <div>
             <p className="text-xs font-medium text-muted-foreground">Network Revenue</p>
-            <h3 className="text-lg font-bold mt-0.5 text-emerald-500">{fmt(totalRevenue)}</h3>
+            <h3 className="text-lg font-bold mt-0.5 text-success">{fmt(totalRevenue)}</h3>
           </div>
         </div>
       </div>
@@ -506,7 +506,7 @@ function AdminPanel() {
             </div>
             <button
               onClick={() => setIsUserModalOpen(true)}
-              className="h-9 px-3.5 rounded-lg bg-gradient-primary text-white text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-gradient-primary text-primary-foreground text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Add User / Owner
             </button>
@@ -594,7 +594,7 @@ function AdminPanel() {
             </div>
             <button
               onClick={() => setIsBizModalOpen(true)}
-              className="h-9 px-3.5 rounded-lg bg-gradient-primary text-white text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-gradient-primary text-primary-foreground text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" /> Add Business
             </button>
@@ -677,7 +677,7 @@ function AdminPanel() {
               </select>
               <button
                 onClick={() => setIsInvModalOpen(true)}
-                className="h-9 px-3.5 rounded-lg bg-gradient-primary text-white text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-3.5 rounded-lg bg-gradient-primary text-primary-foreground text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Product
               </button>
@@ -711,7 +711,7 @@ function AdminPanel() {
                         className={`font-semibold px-2 py-0.5 rounded text-xs ${
                           item.qty <= item.threshold
                             ? "bg-destructive/10 text-destructive border border-destructive/20"
-                            : "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
+                            : "bg-success/15 text-success border border-success/25"
                         }`}
                       >
                         {item.qty} units
@@ -760,7 +760,7 @@ function AdminPanel() {
               </select>
               <button
                 onClick={() => setIsEmpModalOpen(true)}
-                className="h-9 px-3.5 rounded-lg bg-gradient-primary text-white text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
+                className="h-9 px-3.5 rounded-lg bg-gradient-primary text-primary-foreground text-xs font-medium shadow-glow inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Employee
               </button>
@@ -789,7 +789,7 @@ function AdminPanel() {
                       <span
                         className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                           emp.status === "Active"
-                            ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
+                            ? "bg-success/15 text-success border border-success/25"
                             : "bg-muted text-muted-foreground"
                         }`}
                       >
@@ -917,7 +917,7 @@ function AdminPanel() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer disabled:opacity-75"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer disabled:opacity-75"
                 >
                   {submitting ? "Adding..." : "Add User"}
                 </button>
@@ -1005,7 +1005,7 @@ function AdminPanel() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                 >
                   Create Business
                 </button>
@@ -1098,7 +1098,7 @@ function AdminPanel() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                 >
                   Add Product
                 </button>
@@ -1189,7 +1189,7 @@ function AdminPanel() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                 >
                   Add Employee
                 </button>

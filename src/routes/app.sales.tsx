@@ -82,7 +82,7 @@ function SalesPage() {
               }
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-white shadow-glow text-sm font-medium cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground shadow-glow text-sm font-medium cursor-pointer"
           >
             <Plus className="w-4 h-4" /> New sale
           </button>
@@ -139,13 +139,7 @@ function SalesPage() {
                   borderRadius: 12,
                 }}
               />
-              <Line
-                type="monotone"
-                dataKey="sales"
-                stroke="oklch(0.6 0.24 280)"
-                strokeWidth={3}
-                dot={false}
-              />
+              <Line type="monotone" dataKey="sales" stroke="#e6af2e" strokeWidth={3} dot={false} />
             </LineChart>
           </SafeResponsiveChart>
         </div>
@@ -331,7 +325,7 @@ function SalesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                 >
                   Record Sale
                 </button>

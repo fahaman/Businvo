@@ -12,6 +12,14 @@ const variants: Record<Variant, string> = {
   warning: "bg-gradient-warning",
 };
 
+const variantIconText: Record<Variant, string> = {
+  primary: "text-primary-foreground",
+  violet: "text-[#ececec]",
+  cyan: "text-[#ececec]",
+  success: "text-[#ececec]",
+  warning: "text-primary-foreground",
+};
+
 export function StatCard({
   label,
   value,
@@ -63,8 +71,9 @@ export function StatCard({
         </div>
         <div
           className={cn(
-            "w-11 h-11 rounded-xl grid place-items-center text-white shadow-glow",
+            "w-11 h-11 rounded-xl grid place-items-center shadow-glow",
             variants[variant],
+            variantIconText[variant],
           )}
         >
           <Icon className="w-5 h-5" />

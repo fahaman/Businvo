@@ -21,8 +21,8 @@ const CATEGORY_COLORS: Record<string, string> = {
   Inventory: "bg-gradient-cyan",
   Electricity: "bg-gradient-warning",
   Marketing: "bg-gradient-success",
-  Maintenance: "bg-amber-500",
-  Other: "bg-slate-500",
+  Maintenance: "bg-[#f5d061]",
+  Other: "bg-[#6c7899]",
 };
 
 function ExpensesPage() {
@@ -101,7 +101,7 @@ function ExpensesPage() {
               }
               setIsModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-white shadow-glow text-sm font-medium cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground shadow-glow text-sm font-medium cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add expense
           </button>
@@ -156,7 +156,7 @@ function ExpensesPage() {
                     borderRadius: 12,
                   }}
                 />
-                <Bar dataKey="expenses" radius={[8, 8, 0, 0]} fill="oklch(0.78 0.17 75)" />
+                <Bar dataKey="expenses" radius={[8, 8, 0, 0]} fill="#e6af2e" />
               </BarChart>
             </SafeResponsiveChart>
           </div>
@@ -334,7 +334,7 @@ function ExpensesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-gradient-primary text-white text-sm font-medium shadow-glow cursor-pointer"
+                  className="h-10 px-4 rounded-lg bg-gradient-primary text-primary-foreground text-sm font-medium shadow-glow cursor-pointer"
                 >
                   Record Expense
                 </button>
