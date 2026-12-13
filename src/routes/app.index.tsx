@@ -72,7 +72,6 @@ function OverviewPage() {
 
       {businesses.length === 0 && (
         <div className="mb-6 p-6 rounded-2xl border border-primary/30 bg-card/60 backdrop-blur-xl relative overflow-hidden">
-          <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-primary opacity-20 blur-3xl" />
           <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold font-display tracking-tight text-foreground">
@@ -140,16 +139,6 @@ function OverviewPage() {
           <div className="h-72">
             <SafeResponsiveChart>
               <AreaChart data={series} margin={{ left: -16, right: 8, top: 8, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#e6af2e" stopOpacity={0.5} />
-                    <stop offset="100%" stopColor="#e6af2e" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ececec" stopOpacity={0.32} />
-                    <stop offset="100%" stopColor="#ececec" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
                 <CartesianGrid
                   stroke="var(--color-border)"
                   strokeDasharray="3 3"
@@ -182,7 +171,8 @@ function OverviewPage() {
                   name="Sales"
                   stroke="#e6af2e"
                   strokeWidth={2.5}
-                  fill="url(#g1)"
+                  fill="#e6af2e"
+                  fillOpacity={0.14}
                 />
                 <Area
                   type="monotone"
@@ -190,7 +180,8 @@ function OverviewPage() {
                   name="Expenses"
                   stroke="#b8c0d4"
                   strokeWidth={2}
-                  fill="url(#g2)"
+                  fill="#ececec"
+                  fillOpacity={0.07}
                 />
               </AreaChart>
             </SafeResponsiveChart>
@@ -256,13 +247,12 @@ function OverviewPage() {
               >
                 <div
                   className={cn(
-                    "absolute -top-8 -right-8 w-24 h-24 rounded-full blur-2xl opacity-40",
-                    a.tone === "positive" && "bg-gradient-success",
-                    a.tone === "warning" && "bg-gradient-warning",
-                    a.tone === "neutral" && "bg-gradient-violet",
+                    "inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider font-medium",
+                    a.tone === "positive" && "text-success",
+                    a.tone === "warning" && "text-warning",
+                    a.tone === "neutral" && "text-primary",
                   )}
-                />
-                <div className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                >
                   {a.tone}
                 </div>
                 <div className="mt-1 font-medium text-sm">{a.title}</div>

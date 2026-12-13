@@ -74,16 +74,12 @@ function Landing() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-hero opacity-90" />
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-[24rem] rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute top-48 -left-32 w-[28rem] h-[28rem] rounded-full bg-violet/20 blur-3xl" />
-        <div className="absolute top-72 -right-32 w-[28rem] h-[28rem] rounded-full bg-cyan/20 blur-3xl" />
-        <div className="absolute inset-0 grid-bg opacity-15 [mask-image:radial-gradient(60%_60%_at_50%_30%,black,transparent)]" />
+        <div className="absolute inset-0 grid-bg opacity-15" />
         <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-28 text-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card border border-border text-xs font-medium text-foreground shadow-soft"
           >
             <Sparkles className="w-3.5 h-3.5 text-primary" />
             AI-powered multi-business operating system
@@ -149,11 +145,8 @@ function Landing() {
               ].map((c) => (
                 <div
                   key={c.l}
-                  className="relative rounded-2xl glass border-white/10 p-4 overflow-hidden"
+                  className="relative rounded-2xl glass border-border p-4 overflow-hidden"
                 >
-                  <div
-                    className={`absolute -top-8 -right-8 w-28 h-28 rounded-full opacity-30 blur-2xl ${c.g}`}
-                  />
                   <div className="text-xs text-muted-foreground">{c.l}</div>
                   <div className="mt-1 font-display text-2xl font-semibold">{c.v}</div>
                 </div>
@@ -228,7 +221,6 @@ function Landing() {
 
       {/* AI section */}
       <section id="ai" className="relative">
-        <div className="absolute inset-0 bg-gradient-hero opacity-80" />
         <div className="relative max-w-7xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs">
@@ -283,9 +275,6 @@ function Landing() {
                 transition={{ delay: i * 0.08 }}
                 className="relative overflow-hidden rounded-2xl glass p-5 shadow-card hover:-translate-y-1 transition-transform"
               >
-                <div
-                  className={`absolute -top-10 -right-10 w-32 h-32 rounded-full opacity-30 blur-2xl ${c.tone}`}
-                />
                 <div className="text-xs uppercase tracking-wider text-muted-foreground">
                   AI insight
                 </div>
@@ -340,7 +329,6 @@ function Landing() {
       {/* CTA */}
       <section id="pricing" className="max-w-5xl mx-auto px-6 pb-24">
         <div className="relative rounded-3xl overflow-hidden glass p-10 md:p-14 text-center ring-1 ring-border/50">
-          <div className="absolute inset-0 bg-gradient-hero" />
           <div className="relative">
             <Shield className="w-8 h-8 mx-auto text-primary" />
             <h3 className="mt-4 font-display text-3xl md:text-4xl font-semibold">

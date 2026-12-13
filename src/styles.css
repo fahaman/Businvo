@@ -93,17 +93,14 @@
   --sidebar-accent: #e6af2e;
   --sidebar-accent-foreground: #1a2030;
 
-  --gradient-primary: linear-gradient(135deg, #e6af2e, #f5d061);
-  --gradient-violet: linear-gradient(135deg, #282f44, #3d4868);
-  --gradient-cyan: linear-gradient(135deg, #323b57, #56648b);
-  --gradient-success: linear-gradient(135deg, #248f68, #38b888);
-  --gradient-warning: linear-gradient(135deg, #c78d18, #e6af2e);
-  --gradient-hero:
-    radial-gradient(60% 80% at 20% 10%, rgba(230, 175, 46, 0.18), transparent 60%),
-    radial-gradient(50% 70% at 80% 30%, rgba(245, 208, 97, 0.15), transparent 60%),
-    radial-gradient(60% 60% at 50% 100%, rgba(40, 47, 68, 0.25), transparent 60%);
+  --gradient-primary: none;
+  --gradient-violet: none;
+  --gradient-cyan: none;
+  --gradient-success: none;
+  --gradient-warning: none;
+  --gradient-hero: none;
 
-  --shadow-glow: 0 20px 60px -20px rgba(230, 175, 46, 0.35);
+  --shadow-glow: 0 8px 24px -10px rgba(40, 47, 68, 0.22);
   --shadow-card: 0 10px 30px -12px rgba(40, 47, 68, 0.14);
   --shadow-soft: 0 1px 2px rgba(40, 47, 68, 0.06), 0 8px 24px -12px rgba(40, 47, 68, 0.1);
 }
@@ -112,19 +109,19 @@
   --background: #141926;
   --foreground: #ececec;
 
-  --card: rgba(40, 47, 68, 0.68);
+  --card: #282f44;
   --card-foreground: #ececec;
 
-  --popover: rgba(34, 40, 59, 0.94);
+  --popover: #22293c;
   --popover-foreground: #ececec;
 
   --primary: #e6af2e;
   --primary-foreground: #141926;
 
-  --secondary: rgba(40, 47, 68, 0.85);
+  --secondary: #2f3750;
   --secondary-foreground: #ececec;
 
-  --muted: rgba(40, 47, 68, 0.55);
+  --muted: #22293c;
   --muted-foreground: #a9b1c4;
 
   --accent: #f5d061;
@@ -143,22 +140,19 @@
   --input: #343d59;
   --ring: #e6af2e;
 
-  --violet: #3b4668;
+  --violet: #282f44;
   --cyan: #e6af2e;
 
-  --sidebar: rgba(24, 29, 44, 0.88);
+  --sidebar: #1c2233;
   --sidebar-foreground: #ececec;
   --sidebar-border: #2e364f;
   --sidebar-accent: #282f44;
   --sidebar-accent-foreground: #ececec;
 
-  --gradient-hero:
-    radial-gradient(60% 80% at 20% 10%, rgba(230, 175, 46, 0.18), transparent 60%),
-    radial-gradient(50% 70% at 80% 30%, rgba(245, 208, 97, 0.12), transparent 60%),
-    radial-gradient(60% 60% at 50% 100%, rgba(40, 47, 68, 0.55), transparent 60%);
+  --gradient-hero: none;
 
-  --shadow-glow: 0 20px 60px -20px rgba(230, 175, 46, 0.42);
-  --shadow-card: 0 12px 36px -12px rgba(8, 11, 20, 0.58);
+  --shadow-glow: 0 10px 26px -12px rgba(8, 11, 20, 0.55);
+  --shadow-card: 0 12px 32px -12px rgba(8, 11, 20, 0.55);
   --shadow-soft: 0 1px 2px rgba(8, 11, 20, 0.35), 0 8px 24px -12px rgba(8, 11, 20, 0.45);
 }
 
@@ -173,23 +167,6 @@
   body {
     min-height: 100vh;
     background-color: var(--color-background);
-    background-image:
-      radial-gradient(
-        circle at 8% 8%,
-        color-mix(in oklab, var(--violet) 18%, transparent),
-        transparent 28%
-      ),
-      radial-gradient(
-        circle at 92% 12%,
-        color-mix(in oklab, var(--cyan) 15%, transparent),
-        transparent 25%
-      ),
-      radial-gradient(
-        circle at 55% 100%,
-        color-mix(in oklab, var(--primary) 12%, transparent),
-        transparent 32%
-      );
-    background-attachment: fixed;
     color: var(--color-foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
@@ -226,22 +203,27 @@
 
 @layer utilities {
   .bg-gradient-primary {
-    background-image: var(--gradient-primary);
+    background-color: var(--primary);
+    background-image: none;
   }
   .bg-gradient-violet {
-    background-image: var(--gradient-violet);
+    background-color: #282f44;
+    background-image: none;
   }
   .bg-gradient-cyan {
-    background-image: var(--gradient-cyan);
+    background-color: #36405c;
+    background-image: none;
   }
   .bg-gradient-success {
-    background-image: var(--gradient-success);
+    background-color: var(--success);
+    background-image: none;
   }
   .bg-gradient-warning {
-    background-image: var(--gradient-warning);
+    background-color: #f5d061;
+    background-image: none;
   }
   .bg-gradient-hero {
-    background-image: var(--gradient-hero);
+    background-image: none;
   }
   .shadow-glow {
     box-shadow: var(--shadow-glow);
@@ -323,10 +305,10 @@
   }
 
   .text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--primary);
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
   }
 
   .grid-bg {

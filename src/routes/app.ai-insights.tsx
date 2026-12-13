@@ -50,14 +50,6 @@ function AIInsightsPage() {
             transition={{ delay: i * 0.06 }}
             className="relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-card"
           >
-            <div
-              className={cn(
-                "absolute -top-10 -right-10 w-32 h-32 rounded-full blur-2xl opacity-30",
-                a.tone === "positive" && "bg-gradient-success",
-                a.tone === "warning" && "bg-gradient-warning",
-                a.tone === "neutral" && "bg-gradient-violet",
-              )}
-            />
             <div className="inline-flex items-center gap-1 text-xs text-primary font-medium">
               <Sparkles className="w-3 h-3" /> AI Insight
             </div>

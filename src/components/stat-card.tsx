@@ -43,12 +43,6 @@ export function StatCard({
       transition={{ duration: 0.4, delay: index * 0.06 }}
       className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-card p-5"
     >
-      <div
-        className={cn(
-          "absolute -top-12 -right-12 w-40 h-40 rounded-full opacity-25 blur-2xl",
-          variants[variant],
-        )}
-      />
       <div className="flex items-start justify-between relative">
         <div>
           <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>

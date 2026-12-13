@@ -116,12 +116,6 @@ function BusinessesPage() {
                 transition={{ delay: i * 0.06 }}
                 className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-card p-5"
               >
-                <div
-                  className={cn(
-                    "absolute -top-12 -right-12 w-44 h-44 rounded-full opacity-25 blur-2xl",
-                    tone[b.color] || tone.violet,
-                  )}
-                />
                 <div className="relative flex items-start gap-3">
                   <div
                     className={cn(

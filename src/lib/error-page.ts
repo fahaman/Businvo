@@ -12,7 +12,7 @@ export function renderErrorPage(): string {
       p { color: #a9b1c4; margin: 0 0 1.5rem; }
       .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
       a, button { padding: 0.5rem 1rem; border-radius: 0.5rem; font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: linear-gradient(135deg, #e6af2e, #f5d061); color: #141926; }
+      .primary { background: #e6af2e; color: #141926; }
       .secondary { background: #1c2233; color: #ececec; border-color: #38415e; }
     </style>
   </head>

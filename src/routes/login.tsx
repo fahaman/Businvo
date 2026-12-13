@@ -38,9 +38,8 @@ function Login() {
   return (
     <div className="relative min-h-screen grid md:grid-cols-2 bg-background">
       <ThemeToggle className="absolute right-5 top-5 z-20" />
-      <div className="relative hidden md:block overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-hero" />
-        <div className="absolute inset-0 grid-bg opacity-30" />
+      <div className="relative hidden md:block overflow-hidden bg-card/50 border-r border-border">
+        <div className="absolute inset-0 grid-bg opacity-20" />
         <div className="relative z-10 p-10 flex flex-col h-full">
           <Link to="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-gradient-primary grid place-items-center shadow-glow">

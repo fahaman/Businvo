@@ -137,16 +137,6 @@ function ReportsPage() {
           <div className="h-72">
             <SafeResponsiveChart>
               <AreaChart data={series} margin={{ left: -16, right: 8, top: 8, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="reportRevenue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#e6af2e" stopOpacity={0.5} />
-                    <stop offset="100%" stopColor="#e6af2e" stopOpacity={0} />
-                  </linearGradient>
-                  <linearGradient id="reportProfit" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#ececec" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#ececec" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
                 <CartesianGrid
                   stroke="var(--color-border)"
                   strokeDasharray="3 3"
@@ -179,7 +169,8 @@ function ReportsPage() {
                   dataKey="sales"
                   name="Revenue"
                   stroke="#e6af2e"
-                  fill="url(#reportRevenue)"
+                  fill="#e6af2e"
+                  fillOpacity={0.14}
                   strokeWidth={2.5}
                 />
                 <Area
@@ -187,7 +178,8 @@ function ReportsPage() {
                   dataKey="profit"
                   name="Profit"
                   stroke="#ececec"
-                  fill="url(#reportProfit)"
+                  fill="#ececec"
+                  fillOpacity={0.07}
                   strokeWidth={2.5}
                 />
               </AreaChart>

@@ -170,9 +170,8 @@ function Register() {
           </p>
         </form>
       </div>
-      <div className="relative hidden md:block overflow-hidden order-1 md:order-2">
-        <div className="absolute inset-0 bg-gradient-hero" />
-        <div className="absolute inset-0 grid-bg opacity-30" />
+      <div className="relative hidden md:block overflow-hidden order-1 md:order-2 bg-card/50 border-l border-border">
+        <div className="absolute inset-0 grid-bg opacity-20" />
         <div className="relative z-10 p-10 flex flex-col h-full">
           <Link to="/" className="flex items-center gap-2 self-end">
             <div className="w-8 h-8 rounded-lg bg-gradient-primary grid place-items-center shadow-glow">
