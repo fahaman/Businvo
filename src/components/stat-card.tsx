@@ -38,15 +38,17 @@ export function StatCard({
   const positive = (delta ?? 0) >= 0;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-card p-5"
+      transition={{ duration: 0.25, delay: Math.min(index * 0.04, 0.16) }}
+      className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-card p-4 sm:p-5 min-w-0"
     >
-      <div className="flex items-start justify-between relative">
-        <div>
+      <div className="flex items-start justify-between gap-3 relative">
+        <div className="min-w-0">
           <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
-          <div className="mt-2 text-3xl font-display font-semibold tracking-tight">{value}</div>
+          <div className="mt-2 text-2xl sm:text-3xl font-display font-semibold tracking-tight break-words">
+            {value}
+          </div>
           {delta !== undefined && (
             <div
               className={cn(

@@ -377,11 +377,11 @@ function AdminPanel() {
   }, [employees, selectedFilterBiz]);
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
       <div className="flex justify-between items-center flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Admin Control Center</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Admin Control Center</h1>
           <p className="text-muted-foreground mt-1">
             Global management for Owners, Businesses, Inventory, and Staff across Nexora AI.
           </p>
@@ -448,10 +448,10 @@ function AdminPanel() {
       </div>
 
       {/* Admin Action Tabs */}
-      <div className="flex border-b border-border gap-2 overflow-x-auto pb-1">
+      <div className="flex border-b border-border gap-2 overflow-x-auto pb-2">
         <button
           onClick={() => setActiveTab("users")}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === "users"
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -462,7 +462,7 @@ function AdminPanel() {
 
         <button
           onClick={() => setActiveTab("businesses")}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === "businesses"
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -473,7 +473,7 @@ function AdminPanel() {
 
         <button
           onClick={() => setActiveTab("inventory")}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === "inventory"
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -484,7 +484,7 @@ function AdminPanel() {
 
         <button
           onClick={() => setActiveTab("employees")}
-          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             activeTab === "employees"
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -662,7 +662,7 @@ function AdminPanel() {
                 Add, manage, and remove stock for any registered business.
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap w-full sm:w-auto">
               <select
                 value={selectedFilterBiz}
                 onChange={(e) => setSelectedFilterBiz(e.target.value)}
@@ -745,7 +745,7 @@ function AdminPanel() {
                 Add, manage, and remove staff members across any business.
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 flex-wrap w-full sm:w-auto">
               <select
                 value={selectedFilterBiz}
                 onChange={(e) => setSelectedFilterBiz(e.target.value)}
@@ -815,10 +815,10 @@ function AdminPanel() {
 
       {/* MODAL 1: ADD USER / OWNER */}
       {isUserModalOpen && (
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card border border-border w-full max-w-md rounded-2xl shadow-card overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="p-6 border-b border-border flex justify-between items-center">
-              <h2 className="text-xl font-bold tracking-tight">Add User / Owner</h2>
+        <div className="fixed inset-0 bg-background/85 z-50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-card border border-border w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-card overflow-hidden">
+            <div className="p-4 sm:p-6 border-b border-border flex justify-between items-center shrink-0">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">Add User / Owner</h2>
               <button
                 onClick={() => setIsUserModalOpen(false)}
                 className="p-1 rounded-lg border border-border hover:bg-muted cursor-pointer text-muted-foreground hover:text-foreground"
@@ -826,7 +826,7 @@ function AdminPanel() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleAddUser} className="p-6 space-y-4">
+            <form onSubmit={handleAddUser} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground">Full Name</label>
                 <input
@@ -929,10 +929,10 @@ function AdminPanel() {
 
       {/* MODAL 2: ADD BUSINESS */}
       {isBizModalOpen && (
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card border border-border w-full max-w-md rounded-2xl shadow-card overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="p-6 border-b border-border flex justify-between items-center">
-              <h2 className="text-xl font-bold tracking-tight">Add New Business</h2>
+        <div className="fixed inset-0 bg-background/85 z-50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-card border border-border w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-card overflow-hidden">
+            <div className="p-4 sm:p-6 border-b border-border flex justify-between items-center shrink-0">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">Add New Business</h2>
               <button
                 onClick={() => setIsBizModalOpen(false)}
                 className="p-1 rounded-lg border border-border hover:bg-muted cursor-pointer text-muted-foreground hover:text-foreground"
@@ -940,7 +940,7 @@ function AdminPanel() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleAddBusiness} className="p-6 space-y-4">
+            <form onSubmit={handleAddBusiness} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground">
                   Business Name
@@ -1017,10 +1017,12 @@ function AdminPanel() {
 
       {/* MODAL 3: ADD INVENTORY */}
       {isInvModalOpen && (
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card border border-border w-full max-w-md rounded-2xl shadow-card overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="p-6 border-b border-border flex justify-between items-center">
-              <h2 className="text-xl font-bold tracking-tight">Add Product to Business</h2>
+        <div className="fixed inset-0 bg-background/85 z-50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-card border border-border w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-card overflow-hidden">
+            <div className="p-4 sm:p-6 border-b border-border flex justify-between items-center shrink-0">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">
+                Add Product to Business
+              </h2>
               <button
                 onClick={() => setIsInvModalOpen(false)}
                 className="p-1 rounded-lg border border-border hover:bg-muted cursor-pointer text-muted-foreground hover:text-foreground"
@@ -1028,7 +1030,7 @@ function AdminPanel() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleAddInventory} className="p-6 space-y-4">
+            <form onSubmit={handleAddInventory} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground">
                   Target Business
@@ -1110,10 +1112,12 @@ function AdminPanel() {
 
       {/* MODAL 4: ADD EMPLOYEE */}
       {isEmpModalOpen && (
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card border border-border w-full max-w-md rounded-2xl shadow-card overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="p-6 border-b border-border flex justify-between items-center">
-              <h2 className="text-xl font-bold tracking-tight">Assign Staff to Business</h2>
+        <div className="fixed inset-0 bg-background/85 z-50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-card border border-border w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-card overflow-hidden">
+            <div className="p-4 sm:p-6 border-b border-border flex justify-between items-center shrink-0">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">
+                Assign Staff to Business
+              </h2>
               <button
                 onClick={() => setIsEmpModalOpen(false)}
                 className="p-1 rounded-lg border border-border hover:bg-muted cursor-pointer text-muted-foreground hover:text-foreground"
@@ -1121,7 +1125,7 @@ function AdminPanel() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleAddEmployee} className="p-6 space-y-4">
+            <form onSubmit={handleAddEmployee} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground">
                   Target Business

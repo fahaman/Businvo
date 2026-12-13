@@ -134,7 +134,7 @@ function ReportsPage() {
       />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Panel title="Revenue, expenses & profit">
-          <div className="h-72">
+          <div className="h-60 sm:h-72">
             <SafeResponsiveChart>
               <AreaChart data={series} margin={{ left: -16, right: 8, top: 8, bottom: 0 }}>
                 <CartesianGrid
@@ -192,7 +192,7 @@ function ReportsPage() {
               Add businesses to compare financial performance.
             </div>
           ) : (
-            <div className="h-72">
+            <div className="h-60 sm:h-72">
               <SafeResponsiveChart>
                 <BarChart data={compareData} margin={{ left: -16, right: 8, top: 8, bottom: 0 }}>
                   <CartesianGrid
@@ -258,10 +258,7 @@ function ReportsPage() {
               body: "Low-stock items, employees, and expense totals by category.",
             },
           ].map((report) => (
-            <div
-              key={report.kind}
-              className="rounded-2xl border border-border bg-card/45 p-4 backdrop-blur-xl"
-            >
+            <div key={report.kind} className="rounded-2xl border border-border bg-muted/40 p-4">
               <div className="flex items-center gap-3">
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary text-primary-foreground shadow-glow">
                   <FileText className="h-4 w-4" />

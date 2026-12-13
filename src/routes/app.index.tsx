@@ -71,7 +71,7 @@ function OverviewPage() {
       />
 
       {businesses.length === 0 && (
-        <div className="mb-6 p-6 rounded-2xl border border-primary/30 bg-card/60 backdrop-blur-xl relative overflow-hidden">
+        <div className="mb-6 p-4 sm:p-6 rounded-2xl border border-primary/30 bg-card relative overflow-hidden">
           <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl font-bold font-display tracking-tight text-foreground">
@@ -136,7 +136,7 @@ function OverviewPage() {
             <span className="text-xs text-muted-foreground">Dynamic Portfolio Performance</span>
           }
         >
-          <div className="h-72">
+          <div className="h-60 sm:h-72">
             <SafeResponsiveChart>
               <AreaChart data={series} margin={{ left: -16, right: 8, top: 8, bottom: 0 }}>
                 <CartesianGrid
@@ -197,7 +197,7 @@ function OverviewPage() {
               No sales data to display revenue mix.
             </div>
           ) : (
-            <div className="h-72">
+            <div className="h-60 sm:h-72">
               <SafeResponsiveChart>
                 <PieChart>
                   <Pie

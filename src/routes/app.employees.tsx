@@ -166,10 +166,10 @@ function EmployeesPage() {
 
       {/* Add Employee Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-card border border-border w-full max-w-md rounded-2xl shadow-card overflow-hidden animate-in fade-in zoom-in duration-200">
-            <div className="p-6 border-b border-border flex justify-between items-center">
-              <h2 className="text-xl font-bold tracking-tight">Add Team Member</h2>
+        <div className="fixed inset-0 bg-background/85 z-50 flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-card border border-border w-full max-w-md max-h-[90dvh] flex flex-col rounded-2xl shadow-card overflow-hidden">
+            <div className="p-4 sm:p-6 border-b border-border flex justify-between items-center shrink-0">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">Add Team Member</h2>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="p-1 rounded-lg border border-border hover:bg-muted cursor-pointer text-muted-foreground hover:text-foreground"
@@ -177,7 +177,7 @@ function EmployeesPage() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleAddEmployee} className="p-6 space-y-4">
+            <form onSubmit={handleAddEmployee} className="p-4 sm:p-6 space-y-4 overflow-y-auto">
               <div>
                 <label className="block text-xs font-medium text-muted-foreground">Full Name</label>
                 <input

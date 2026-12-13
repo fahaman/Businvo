@@ -131,9 +131,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const notifications = buildNotifications(appData, businessId);
 
   return (
-    <div className="min-h-screen flex bg-background/40 text-foreground">
+    <div className="min-h-dvh flex bg-background text-foreground overflow-x-clip">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-64 flex-col bg-sidebar/70 backdrop-blur-2xl text-sidebar-foreground border-r border-sidebar-border sticky top-0 h-screen shadow-2xl">
+      <aside className="hidden lg:flex w-64 flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border sticky top-0 h-dvh shadow-card">
         <Link to="/" className="px-6 h-16 flex items-center gap-2 border-b border-sidebar-border">
           <div className="w-8 h-8 rounded-lg bg-gradient-primary shadow-glow grid place-items-center">
             <Sparkles className="w-4 h-4 text-primary-foreground" />
@@ -148,7 +148,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <select
             value={businessId}
             onChange={(e) => authStore.setBusiness(e.target.value)}
-            className="w-full bg-sidebar-accent/35 backdrop-blur-md text-sidebar-foreground border border-sidebar-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
+            className="w-full bg-sidebar-accent text-sidebar-foreground border border-sidebar-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
           >
             <option value="all">🌐 All Businesses ({businesses.length})</option>
             {businesses.map((b) => (
@@ -205,10 +205,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-background/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-background/85"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative w-72 max-w-[80vw] bg-sidebar/85 backdrop-blur-2xl text-sidebar-foreground border-r border-sidebar-border flex flex-col h-full z-10 shadow-2xl animate-in slide-in-from-left duration-200">
+          <aside className="relative w-72 max-w-[82vw] bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col h-dvh z-10 shadow-card">
             <div className="px-6 h-16 flex items-center justify-between border-b border-sidebar-border">
               <Link
                 to="/"
@@ -238,7 +238,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   authStore.setBusiness(e.target.value);
                   setMobileMenuOpen(false);
                 }}
-                className="w-full bg-sidebar-accent/35 backdrop-blur-md text-sidebar-foreground border border-sidebar-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
+                className="w-full bg-sidebar-accent text-sidebar-foreground border border-sidebar-border rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer"
               >
                 <option value="all">🌐 All Businesses ({businesses.length})</option>
                 {businesses.map((b) => (
@@ -289,10 +289,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Container */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 border-b border-border bg-background/45 backdrop-blur-2xl flex items-center gap-3 px-4 lg:px-8 shadow-sm">
+        <header className="sticky top-0 z-30 h-16 border-b border-border bg-background/95 flex items-center gap-2 sm:gap-3 px-3 sm:px-4 lg:px-8 shadow-sm">
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden p-2 rounded-lg border border-border hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer"
+            aria-label="Open navigation menu"
+            className="lg:hidden p-2 rounded-lg border border-border hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -300,7 +301,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="w-9 h-9 rounded-lg bg-gradient-violet grid place-items-center text-[#ececec] font-semibold shadow-soft shrink-0 text-sm">
             {userInitials}
           </div>
-          <div className="lg:hidden font-display font-semibold text-gradient text-base">
+          <div className="lg:hidden font-display font-semibold text-gradient text-base truncate">
             Businvo
           </div>
 
@@ -329,7 +330,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="relative">
               <button
                 onClick={() => setNotifOpen((o) => !o)}
-                className="w-10 h-10 grid place-items-center rounded-xl border border-border bg-card/35 hover:bg-muted/70 backdrop-blur-md relative cursor-pointer"
+                aria-label="Toggle notifications"
+                className="w-10 h-10 grid place-items-center rounded-xl border border-border bg-card hover:bg-muted relative cursor-pointer"
               >
                 <Bell className="w-4 h-4" />
                 {notifications.length > 0 && (
@@ -340,7 +342,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="absolute right-0 mt-2 w-80 rounded-xl glass shadow-card p-2 z-40"
+                  transition={{ duration: 0.15 }}
+                  className="fixed sm:absolute right-3 sm:right-0 top-16 sm:top-auto sm:mt-2 w-[calc(100vw-1.5rem)] sm:w-80 max-w-sm rounded-xl glass shadow-card p-2 z-40"
                 >
                   <div className="px-3 py-2 text-xs uppercase tracking-wider text-muted-foreground">
                     Notifications
@@ -380,14 +383,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={() => setDark((d) => !d)}
               aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
               title={dark ? "Switch to light theme" : "Switch to dark theme"}
-              className="w-10 h-10 grid place-items-center rounded-xl border border-border bg-card/35 hover:bg-muted/70 hover:-translate-y-0.5 backdrop-blur-md cursor-pointer transition"
+              className="w-10 h-10 grid place-items-center rounded-xl border border-border bg-card hover:bg-muted cursor-pointer transition shrink-0"
             >
               {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-8 max-w-[1600px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-3 sm:p-5 lg:p-8 max-w-[1600px] w-full mx-auto min-w-0">
+          {children}
+        </main>
       </div>
     </div>
   );

@@ -36,8 +36,8 @@ function Login() {
   };
 
   return (
-    <div className="relative min-h-screen grid md:grid-cols-2 bg-background">
-      <ThemeToggle className="absolute right-5 top-5 z-20" />
+    <div className="relative min-h-dvh grid md:grid-cols-2 bg-background">
+      <ThemeToggle className="absolute right-4 top-4 sm:right-5 sm:top-5 z-20" />
       <div className="relative hidden md:block overflow-hidden bg-card/50 border-r border-border">
         <div className="absolute inset-0 grid-bg opacity-20" />
         <div className="relative z-10 p-10 flex flex-col h-full">
@@ -58,8 +58,11 @@ function Login() {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center p-6">
-        <form onSubmit={submit} className="w-full max-w-sm rounded-3xl glass p-8 shadow-card">
+      <div className="flex items-center justify-center p-4 sm:p-6 pt-16 sm:pt-6">
+        <form
+          onSubmit={submit}
+          className="w-full max-w-sm rounded-2xl sm:rounded-3xl glass p-6 sm:p-8 shadow-card"
+        >
           <h1 className="font-display text-2xl font-semibold tracking-tight">Welcome back</h1>
           <p className="text-sm text-muted-foreground mt-1">Sign in to your Businvo workspace.</p>
 

@@ -51,10 +51,13 @@ function Register() {
   };
 
   return (
-    <div className="relative min-h-screen grid md:grid-cols-2 bg-background">
-      <ThemeToggle className="absolute right-5 top-5 z-20" />
-      <div className="flex items-center justify-center p-6 order-2 md:order-1 my-auto">
-        <form onSubmit={submit} className="w-full max-w-sm rounded-3xl glass p-8 shadow-card my-4">
+    <div className="relative min-h-dvh grid md:grid-cols-2 bg-background">
+      <ThemeToggle className="absolute right-4 top-4 sm:right-5 sm:top-5 z-20" />
+      <div className="flex items-center justify-center p-4 sm:p-6 pt-16 sm:pt-6 order-2 md:order-1 my-auto">
+        <form
+          onSubmit={submit}
+          className="w-full max-w-sm rounded-2xl sm:rounded-3xl glass p-6 sm:p-8 shadow-card my-4"
+        >
           <h1 className="font-display text-2xl font-semibold tracking-tight">
             Create your workspace
           </h1>
